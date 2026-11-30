@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Code2RSI: recursive self-improvement for real-to-sim code world models spanning reconstruction, interaction, and world generation.">
+  <title>Code2RSI: Real-to-Sim Code World Models</title>
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css?v=20261130-inline-method">
+  <link rel="icon" href="./static/images/favicon.svg" type="image/svg+xml">
+  <script defer src="./static/js/video-data.js?v=20261121-9"></script>
+  <script defer src="./static/js/videos.js?v=20261130-autoplay"></script>
+  <script defer src="./static/js/method.js?v=20261130-model"></script>
+  <script defer src="./static/js/game-strip.js?v=20261130-4"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="site-nav container is-max-desktop" aria-label="Main navigation">
+    <a class="wordmark" href="#top">Code<span>2</span>RSI</a>
+    <div class="nav-links"><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#real2sim">Real2Sim</a><a href="#simulator-comparison">Models &amp; Simulators</a><a href="#beyond">Beyond Real2Sim</a></div>
+  </nav>
+</header>
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-body container is-max-desktop has-text-centered">
+    <!-- <p class="eyebrow">EXECUTABLE WORLDS · RECURSIVE SELF-IMPROVEMENT</p> -->
+    <h1 class="publication-title"><span class="project-name">Code2RSI</span><span class="title-rest">Towards Recursive Self-Improvement<br class="desktop-break"> for Real-to-Sim Code World Models</span></h1>
+    <div class="publication-authors">
+      <span class="author-block"><a href="https://scholar.google.com/citations?user=XLtLn9wAAAAJ" target="_blank" rel="noopener">Jingyu Hu</a><sup>1*</sup></span>
+      <span class="author-block"><a href="https://github.com/chieruuu" target="_blank" rel="noopener">Haoxuan Cao</a><sup>2*</sup></span>
+      <span class="author-block"><a href="https://steve-zeyu-zhang.github.io/" target="_blank" rel="noopener">Zeyu Zhang</a><sup>2*&dagger;</sup></span>
+      <span class="author-block"><a href="https://scholar.google.com/citations?user=PMuXXWQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Mingju Gao</a><sup>2</sup></span>
+      <span class="author-block"><a href="https://ha0tang.github.io/" target="_blank" rel="noopener">Hao Tang</a><sup>2&Dagger;</sup></span>
+    </div>
+    <div class="publication-affiliations">
+      <span><sup>1</sup>University of Bristol</span>
+      <span><sup>2</sup>School of Computer Science, Peking University</span>
+    </div>
+    <div class="publication-notes">
+      <span><sup>*</sup>Equal contribution.</span>
+      <span><sup>&dagger;</sup>Project lead.</span>
+      <span><sup>&Dagger;</sup>Corresponding author.</span>
+    </div>
+    <div class="publication-links">
+      <a class="button" href="https://arxiv.org/" target="_blank" rel="noopener">Paper</a>
+      <a class="button" href="https://github.com/AIGeeksGroup/Code2RSI" target="_blank" rel="noopener">Code</a>
+    </div>
+  </div>
+</section>
+<section class="teaser container is-max-desktop" aria-label="Code2RSI examples">
+  <figure>
+    <a class="figure-link" href="./demo/teaser.png" target="_blank" rel="noopener" aria-label="Open Code2RSI teaser at full size">
+      <img class="paper-figure teaser-image" src="./demo/teaser.webp" width="2400" height="800" fetchpriority="high" alt="Code2RSI real and simulated examples of 4D scenes, rigid and deformable objects, robotics, and games.">
+    </a>
+    <figcaption class="teaser-caption"><strong>From observations to executable worlds.</strong> Code2RSI constructs and refines world programs through execution feedback, while retaining reusable skills for subsequent construction.</figcaption>
+  </figure>
+</section>
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Abstract</h2>
+    <div class="abstract-card">
+      <p>Generative models have shown promise in constructing interactive worlds. However, these worlds can appear visually plausible and exhibit desired outcomes without faithfully modeling the underlying physical interactions that produce them. This gap between visual plausibility and satisfaction of task requirements remains a challenge for reliable Real-to-Sim.
+      We present <strong>Code2RSI</strong>, an agentic framework that structures world construction around task-specific agent harnesses, each connecting world programs with domain-specific tools, observations and feedback. Code2RSI enables recursive self-improvement by distinguishing immediate repairs to individual worlds from persistent updates to reusable construction skills and harness routines. We evaluate the framework on dynamic scene reconstruction and robotic interaction. Code2RSI improves reconstruction quality and task performance in these settings. Additional experiments on text-conditioned scene generation and task-driven game construction demonstrate its applicability beyond Real-to-Sim. These findings highlight the potential of execution-driven recursive self-improvement for reliable world construction.</p>
+    </div>
+  </div>
+</section>
+<section class="section" id="method" aria-labelledby="method-heading">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3" id="method-heading">Method</h2>
+    <p class="section-intro">Code2RSI learns through building: execution feedback guides each world’s refinement and shapes reusable skills for the worlds that follow.</p>
+    <div class="method-document">
+      <figure aria-labelledby="method-caption">
+        <p class="scroll-hint">Scroll horizontally to view the full framework.</p>
+        <div class="diagram-scroll" tabindex="0" role="region" aria-label="Code2RSI framework diagram">
+          <svg class="diagram" viewBox="0 36 920 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title diagram-description">
+            <title id="diagram-title">Code2RSI: world construction and recursive self-improvement</title>
+            <desc id="diagram-description">Task inputs and a reusable harness guide a coding agent to construct a world program. The inner loop uses execution feedback to repair the current program. The outer loop uses construction records to revise and evaluate modeling guidance and skills for reuse in subsequent construction.</desc>
+            <defs>
+              <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M1 1 L7 4 L1 7" fill="none" stroke="context-stroke" stroke-width="1.2"/>
+              </marker>
+            </defs>
+
+            <rect class="node" x="4" y="48" width="150" height="76" rx="5"/>
+            <text class="node-title" x="79" y="78">Task Inputs</text>
+            <text class="detail" x="79" y="104">Reference / goal</text>
+
+            <rect class="node" x="190" y="48" width="174" height="76" rx="5"/>
+            <text class="node-title" x="277" y="78">Coding Agent</text>
+            <text class="detail" x="277" y="104">Construct / revise</text>
+
+            <rect class="node" x="398" y="48" width="174" height="76" rx="5"/>
+            <text class="node-title" x="485" y="78">World Program</text>
+            <text class="detail" x="485" y="104">Scene / control code</text>
+
+            <rect class="node" x="606" y="48" width="264" height="76" rx="5"/>
+            <text class="node-title" x="738" y="78">Execute &amp; Verify</text>
+            <text class="detail" x="738" y="104">Observations &amp; task checks</text>
+
+            <path class="flow" d="M154 86 H188"/>
+            <path class="flow" d="M364 86 H396"/>
+            <path class="flow" d="M572 86 H604"/>
+            <path class="flow" d="M738 124 V181 H320 V126"/>
+            <text class="loop" x="529" y="172" text-anchor="middle">Inner Loop</text>
+            <text class="annotation" x="529" y="204" text-anchor="middle">Execution feedback &amp; program repair</text>
+
+            <rect class="node" x="190" y="236" width="174" height="76" rx="5"/>
+            <text class="node-title" x="277" y="266">Reusable Harness</text>
+            <text class="detail" x="277" y="292">Guidance &amp; skills</text>
+
+            <rect class="node" x="388" y="236" width="226" height="76" rx="5"/>
+            <text class="node-title" x="501" y="266">Evaluation</text>
+            <text class="detail" x="501" y="292">Task performance comparison</text>
+
+            <rect class="node" x="638" y="236" width="232" height="76" rx="5"/>
+            <text class="node-title" x="754" y="266">Harness Revision</text>
+            <text class="detail" x="754" y="292">Modeling guidance &amp; skills</text>
+
+            <path class="flow" d="M870 86 H902 V274 H872"/>
+            <text class="annotation" x="890" y="211" text-anchor="end">Construction records</text>
+            <path class="flow" d="M638 274 H616"/>
+            <path class="flow" d="M388 274 H366"/>
+            <path class="flow" d="M238 236 V126"/>
+            <text class="loop" x="222" y="174" text-anchor="end">Outer Loop</text>
+            <text class="annotation" x="222" y="196" text-anchor="end">Harness reuse</text>
+          </svg>
+        </div>
+        <figcaption class="method-caption" id="method-caption"><strong>Execution-grounded recursive self-improvement.</strong> A task-specific harness connects the coding agent to execution tools, observations and verification. The inner loop uses execution feedback to revise the current world program. The outer loop uses construction records to update reusable modeling guidance and skills, improving the harness for subsequent world construction.</figcaption>
+      </figure>
+      <section class="coverage" aria-label="Supported domains, models and simulators">
+        <div class="coverage-domains">
+          <section aria-labelledby="coverage-real2sim">
+            <h2 id="coverage-real2sim">Real2Sim</h2>
+            <ul>
+              <li>Dynamic Scene Reconstruction</li>
+              <li>Deformable Object Reconstruction</li>
+              <li>Robotic Interaction</li>
+            </ul>
+          </section>
+          <section aria-labelledby="coverage-beyond">
+            <h2 id="coverage-beyond">Beyond Real2Sim</h2>
+            <ul>
+              <li>Text-Conditioned Scene Generation</li>
+              <li>Task-Driven Game Construction</li>
+            </ul>
+          </section>
+        </div>
+        <section class="coverage-platforms" aria-labelledby="coverage-platforms">
+          <h2 id="coverage-platforms">Models &amp; Simulators</h2>
+          <dl>
+            <dt>Models</dt>
+            <dd><span class="name">GPT-6-Astra</span> / <span class="name">GPT-6-Luna</span> / <span class="name">DeepSeek-V4.1-Flash</span> / <span class="name">GLM-5.3-Flash</span> / <span class="name">Qwen3.8-27B</span></dd>
+            <dt>Backends</dt>
+            <dd><span class="name">PyBullet</span> / <span class="name">Isaac Sim</span> / <span class="name">Blender</span> / <span class="name">Mineflayer</span></dd>
+          </dl>
+          <p>Demos below are based on GPT-6-Astra backbone unless otherwise noted.</p>
+        </section>
+      </section>
+    </div>
+  </div>
+</section>
+<section class="section results-section" id="real2sim">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Applications on Real2Sim</h2>
+    <p class="section-intro">From moving scenes and deformable objects to robotic interactions, Code2RSI turns real-world observations into executable simulations that can be tested and refined.</p>
+    <article class="task" id="dynamic">
+      <div class="task-heading"><h3>Dynamic Scene Reconstruction</h3></div>
+      <div class="video-browser" data-task="dynamic"></div>
+    </article>
+    <article class="task" id="deformable">
+      <div class="task-heading"><h3>Deformable Object Reconstruction</h3></div>
+      <div class="video-browser" data-task="deformable"></div>
+    </article>
+    <article class="task" id="robot">
+      <div class="task-heading"><h3>Robotic Interaction</h3></div>
+      <div class="video-browser" data-task="robot"></div>
+    </article>
+  </div>
+</section>
+<section class="section results-section" id="simulator-comparison" aria-labelledby="simulator-heading">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3" id="simulator-heading">Cross-Model and Cross-Simulator Comparison</h2>
+    <p class="section-intro">Different models and simulator backbones open up different ways to build a world, and the examples below show how Code2RSI brings its iterative construction process across these choices.</p>
+    <div id="model-comparison" aria-labelledby="model-heading" style="padding-top: 28px; scroll-margin-top: 88px;">
+      <h3 class="title is-4" id="model-heading">Cross-Model Comparison</h3>
+      <p>Code2RSI supports different backbone LLMs, with GPT-6-Astra delivering the most consistent performance.</p>
+      <iframe class="model-frame" src="./model-comparison.html?v=10" title="Cross-Model Comparison" height="760"></iframe>
+    </div>
+    <iframe class="simulator-frame" src="./simulator-comparison.html?v=10" title="Cross-Model and Cross-Simulator Comparison" height="1200"></iframe>
+  </div>
+</section>
+<section class="section results-section beyond-section" id="beyond">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Applications Beyond Real2Sim</h2>
+    <p class="section-intro">Beyond reconstruction, Code2RSI applies the same iterative process to text-conditioned scene generation and task-driven game construction, using execution feedback to refine the generated code.</p>
+    <article class="task" id="text-scene">
+      <div class="task-heading"><h3>Text-Conditioned Scene Generation</h3></div>
+      <div class="video-browser" data-task="text-scene"></div>
+    </article>
+    <article class="task" id="minecraft">
+      <div class="task-heading"><h3>Task-Driven Game Construction</h3></div>
+      <div class="video-browser" data-task="minecraft"></div>
+      <div class="nitrogen-intro"><h4>Nitrogen Game</h4><p>Real-to-sim reconstruction of game scenes from Nitrogen with GLM-5.3-Flash backbone</p></div>
+      <figure class="nitrogen-case">
+        <figcaption>Celeste Dark Ledges</figcaption>
+        <div class="nitrogen-case-labels"><span>Reference</span><span>Code2RSI (Low-Poly)</span><span>Code2RSI (Final)</span></div>
+        <video controls muted loop playsinline preload="none" poster="demo/nitrogen/g10-case.webp?v=2" width="1456" height="300" aria-label="Celeste Dark Ledges: synchronized Reference, Code2RSI (Low-Poly) and Code2RSI (Final)">
+          <source src="demo/nitrogen/g10-case.mp4?v=2" type='video/mp4; codecs="avc1.64001f"'>
+          <source src="demo/nitrogen/g10-case.webm?v=2" type='video/webm; codecs="vp9"'>
+        </video>
+      </figure>
+      <p class="nitrogen-more">More demos</p>
+      <div class="game-strip" tabindex="0" role="group" aria-label="Nitrogen Real and Code2RSI comparisons. Hover to enlarge and play a pair; use arrow keys to browse, or Space to pause scrolling.">
+        <div class="game-strip-track">
+          <figure class="game-pair" aria-label="Isaac room item">
+            <img src="demo/nitrogen/g04-real.webp" data-gif="demo/nitrogen/g04-real.gif" width="480" height="300" loading="lazy" alt="Isaac room item: Real">
+            <img src="demo/nitrogen/g04-sim.webp" data-gif="demo/nitrogen/g04-sim.gif" width="480" height="300" loading="lazy" alt="Isaac room item: Code2RSI">
+            <span class="game-label game-label-real">Real</span><span class="game-label game-label-sim">Code2RSI</span>
+          </figure>
+          <figure class="game-pair" aria-label="Pogo mushroom slope">
+            <img src="demo/nitrogen/g08-real.webp" data-gif="demo/nitrogen/g08-real.gif" width="480" height="300" loading="lazy" alt="Pogo mushroom slope: Real">
+            <img src="demo/nitrogen/g08-sim.webp" data-gif="demo/nitrogen/g08-sim.gif" width="480" height="300" loading="lazy" alt="Pogo mushroom slope: Code2RSI">
+            <span class="game-label game-label-real">Real</span><span class="game-label game-label-sim">Code2RSI</span>
+          </figure>
+          <figure class="game-pair" aria-label="Celeste corridor dash">
+            <img src="demo/nitrogen/g12-real.webp" data-gif="demo/nitrogen/g12-real.gif" width="480" height="300" loading="lazy" alt="Celeste corridor dash: Real">
+            <img src="demo/nitrogen/g12-sim.webp" data-gif="demo/nitrogen/g12-sim.gif" width="480" height="300" loading="lazy" alt="Celeste corridor dash: Code2RSI">
+            <span class="game-label game-label-real">Real</span><span class="game-label game-label-sim">Code2RSI</span>
+          </figure>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<noscript><p class="has-text-centered">Enable JavaScript to browse videos by case.</p></noscript>
+</main>
+<footer class="footer"><div class="container is-max-desktop"><a class="wordmark" href="#top">Code<span>2</span>RSI</a><p>Towards Recursive Self-Improvement for Real-to-Sim Code World Models</p><p class="template-credit">Website adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page.</p></div></footer>
+</body>
+</html>
