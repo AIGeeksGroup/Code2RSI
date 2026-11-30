@@ -1,0 +1,4 @@
+# Video capture dependencies. Install Isaac Sim separately in its own runtime.
+numpy
+Pillow
+imageio-ffmpeg
