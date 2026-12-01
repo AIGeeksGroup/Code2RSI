@@ -95,4 +95,4 @@ Harness (w/o RSI) retains inner-loop program repair while keeping the harness fi
 
 ## 🫶Acknowledgements
 
-We thank the developers of Blender, OpenUSD, Isaac Sim, and PyBullet for the simulation and rendering tools used in this project. Our experiments also draw on 4DCodeBench, PhysTwin, PhyGenBench, and MineDojo.
+We thank the developers of Blender, OpenUSD, Isaac Sim, and PyBullet for the simulation and rendering tools used in this project. Our experiments also draw on 4DCodeBench, PhysTwin, PhyGenBench, and MineDojo. This project is licensed under the Apache License 2.0. See [LICENCE](LICENCE) for details.
