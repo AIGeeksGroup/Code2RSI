@@ -56,6 +56,8 @@ figure { margin: 0; }
 .abstract-card { max-width: 850px; margin: auto; padding: 26px 32px; border: 1px solid var(--line); border-radius: 10px; background: var(--red-soft); text-align: justify; }
 .abstract-card p + p { margin-top: 15px; }
 .abstract-card strong { color: var(--red); }
+.abstract-video { max-width: 850px; margin: 24px auto 0; }
+.abstract-video video { display: block; width: 100%; height: auto; border-radius: 10px; background: #000; }
 figcaption:not(.method-caption), .figure-caption { font-size: 14px; color: var(--mute); line-height: 1.65; margin-top: 17px; }
 figcaption:not(.method-caption) strong, .figure-caption strong { color: var(--text); }
 .section-intro { text-align: center; color: var(--mute); margin: -9px auto 32px; max-width: 720px; }
