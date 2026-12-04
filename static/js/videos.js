@@ -6,7 +6,7 @@ const videoVisibility = new IntersectionObserver(entries => {
     else video.pause();
   }
 }, {rootMargin: '150px 0px'});
-for (const video of document.querySelectorAll('video')) {
+for (const video of document.querySelectorAll('video:not([data-playback="manual"])')) {
   video.muted = true;
   videoVisibility.observe(video);
 }
