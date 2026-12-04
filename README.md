@@ -16,8 +16,6 @@ This is the official repository for the paper:
 
 https://github.com/user-attachments/assets/3f77b4d5-6de3-4577-957d-c66274961747
 
-[▶ Watch video](https://aigeeksgroup.github.io/Code2RSI/#abstract) · [Download MP4](https://raw.githubusercontent.com/AIGeeksGroup/Code2RSI/main/assets/code2rsi/code2rsi-promo.mp4)
-
 ## ✏️ Citation
 
 If you find our code or paper helpful, please consider starring ⭐ us and citing:
