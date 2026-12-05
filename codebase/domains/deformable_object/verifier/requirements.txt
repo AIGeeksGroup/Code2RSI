@@ -1,0 +1,6 @@
+pybullet==3.2.7
+numpy>=1.26
+Pillow>=10
+imageio>=2.37
+imageio-ffmpeg>=0.6
+openai>=1

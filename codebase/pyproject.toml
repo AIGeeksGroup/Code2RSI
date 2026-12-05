@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code2rsi"
+version = "0.1.0"
+description = "Recursive self-improvement for real-to-sim code world models"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+image = ["requests", "Pillow"]
+dynamic_scene = ["numpy", "PyYAML"]
+robot = ["numpy", "pybullet", "imageio", "imageio-ffmpeg"]
+deformable_object = ["openai>=1", "numpy>=1.26", "Pillow>=10", "imageio>=2.37", "imageio-ffmpeg>=0.6",
+            "pybullet==3.2.7", "h5py>=3.10", "trimesh>=4", "scipy>=1.11", "fast-simplification>=0.1.10"]
+game_scene = ["Pillow", "numpy", "pyarrow"]
+yaml = ["PyYAML"]
+
+[project.scripts]
+code2rsi-harness = "framework.harness:main"
+code2rsi-rsi = "framework.rsi:main"
+code2rsi-workflow = "framework.workflow:main"
+
+[tool.setuptools.packages.find]
+include = ["framework*"]
+
+[tool.setuptools.package-data]
+framework = ["backends/*.py", "generators/*.py"]

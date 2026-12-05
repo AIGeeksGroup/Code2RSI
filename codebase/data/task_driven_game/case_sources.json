@@ -1,0 +1,192 @@
+[
+  {
+    "base_case_id": "navigation_red",
+    "task_candidate_id": null,
+    "source_task_uids": {},
+    "task_origin": "local_navigation_example",
+    "id": "navigate_example_1",
+    "scene_id": "custom_grassy_field",
+    "variant": "original"
+  },
+  {
+    "base_case_id": "navigation_red",
+    "task_candidate_id": null,
+    "source_task_uids": {},
+    "task_origin": "local_navigation_example",
+    "id": "navigate_example_2",
+    "scene_id": "jungle",
+    "variant": "new_scene"
+  },
+  {
+    "base_case_id": "demo5_1x1_04-chop",
+    "task_candidate_id": "v3/chop/log-31f409f045",
+    "source_task_uids": {
+      "minedojo": [
+        "minedojo/harvest/harvest_log_with_diamond_axe"
+      ],
+      "minerl": [
+        "minerl/treechop/MineRLTreechop-v0"
+      ]
+    },
+    "task_origin": "demo5_1x1",
+    "id": "chop_example_1",
+    "scene_id": "forest",
+    "variant": "original"
+  },
+  {
+    "base_case_id": "demo5_1x1_04-chop",
+    "task_candidate_id": "v3/chop/log-31f409f045",
+    "source_task_uids": {
+      "minedojo": [
+        "minedojo/harvest/harvest_log_with_diamond_axe"
+      ],
+      "minerl": [
+        "minerl/treechop/MineRLTreechop-v0"
+      ]
+    },
+    "task_origin": "demo5_1x1",
+    "id": "chop_example_2",
+    "scene_id": "jungle",
+    "variant": "new_scene"
+  },
+  {
+    "base_case_id": "demo5_1x1_02-obtain",
+    "task_candidate_id": "v3/obtain/apple-be565bcbc1",
+    "source_task_uids": {
+      "minedojo": [
+        "minedojo/harvest/harvest_1_apple",
+        "minedojo/harvest/harvest_8_apple",
+        "minedojo/harvest/harvest_1_apple_plains",
+        "minedojo/harvest/harvest_1_apple_jungle",
+        "minedojo/harvest/harvest_1_apple_taiga",
+        "minedojo/harvest/harvest_1_apple_forest",
+        "minedojo/harvest/harvest_1_apple_swampland",
+        "minedojo/harvest/harvest_8_apple_plains",
+        "minedojo/harvest/harvest_8_apple_jungle",
+        "minedojo/harvest/harvest_8_apple_taiga",
+        "minedojo/harvest/harvest_8_apple_forest",
+        "minedojo/harvest/harvest_8_apple_swampland"
+      ]
+    },
+    "task_origin": "demo5_1x1",
+    "id": "obtain_example_1",
+    "scene_id": "forest",
+    "variant": "original"
+  },
+  {
+    "base_case_id": "demo5_1x1_02-obtain",
+    "task_candidate_id": "v3/obtain/apple-be565bcbc1",
+    "source_task_uids": {
+      "minedojo": [
+        "minedojo/harvest/harvest_1_apple",
+        "minedojo/harvest/harvest_8_apple",
+        "minedojo/harvest/harvest_1_apple_plains",
+        "minedojo/harvest/harvest_1_apple_jungle",
+        "minedojo/harvest/harvest_1_apple_taiga",
+        "minedojo/harvest/harvest_1_apple_forest",
+        "minedojo/harvest/harvest_1_apple_swampland",
+        "minedojo/harvest/harvest_8_apple_plains",
+        "minedojo/harvest/harvest_8_apple_jungle",
+        "minedojo/harvest/harvest_8_apple_taiga",
+        "minedojo/harvest/harvest_8_apple_forest",
+        "minedojo/harvest/harvest_8_apple_swampland"
+      ]
+    },
+    "task_origin": "demo5_1x1",
+    "id": "obtain_example_2",
+    "scene_id": "jungle",
+    "variant": "new_scene"
+  },
+  {
+    "base_case_id": "demo5_1x1_03-smelt",
+    "task_candidate_id": "v3/smelt/baked_potato-07adb873d0",
+    "source_task_uids": {
+      "minedojo": [
+        "minedojo/harvest/harvest_1_baked_potato",
+        "minedojo/harvest/harvest_8_baked_potato",
+        "minedojo/harvest/harvest_1_baked_potato_with_furnace_and_fuel",
+        "minedojo/harvest/harvest_8_baked_potato_with_furnace_and_fuel"
+      ]
+    },
+    "task_origin": "demo5_1x1",
+    "id": "smelt_example_1",
+    "scene_id": "plains",
+    "variant": "original"
+  },
+  {
+    "base_case_id": "demo5_1x1_03-smelt",
+    "task_candidate_id": "v3/smelt/baked_potato-07adb873d0",
+    "source_task_uids": {
+      "minedojo": [
+        "minedojo/harvest/harvest_1_baked_potato",
+        "minedojo/harvest/harvest_8_baked_potato",
+        "minedojo/harvest/harvest_1_baked_potato_with_furnace_and_fuel",
+        "minedojo/harvest/harvest_8_baked_potato_with_furnace_and_fuel"
+      ]
+    },
+    "task_origin": "demo5_1x1",
+    "id": "smelt_example_2",
+    "scene_id": "jungle",
+    "variant": "new_scene"
+  },
+  {
+    "base_case_id": "demo5_1x1_01-craft",
+    "task_candidate_id": "v3/craft/activator_rail-cbd27ee28c",
+    "source_task_uids": {
+      "minedojo": [
+        "minedojo/techtree/techtree_from_barehand_to_redstone_activator_rail"
+      ]
+    },
+    "task_origin": "demo5_1x1",
+    "id": "craft_example_1",
+    "scene_id": "cave",
+    "variant": "original"
+  },
+  {
+    "base_case_id": "demo5_1x1_01-craft",
+    "task_candidate_id": "v3/craft/activator_rail-cbd27ee28c",
+    "source_task_uids": {
+      "minedojo": [
+        "minedojo/techtree/techtree_from_barehand_to_redstone_activator_rail"
+      ]
+    },
+    "task_origin": "demo5_1x1",
+    "id": "craft_example_2",
+    "scene_id": "jungle",
+    "variant": "new_scene"
+  },
+  {
+    "base_case_id": "demo5_1x1_05-craft_use",
+    "task_candidate_id": "v3/craft_use/activator_rail-e000da89ef",
+    "source_task_uids": {
+      "minedojo": [
+        "minedojo/techtree/techtree_from_wood_to_redstone_activator_rail",
+        "minedojo/techtree/techtree_from_stone_to_redstone_activator_rail",
+        "minedojo/techtree/techtree_from_iron_to_redstone_activator_rail",
+        "minedojo/techtree/techtree_from_gold_to_redstone_activator_rail",
+        "minedojo/techtree/techtree_from_diamond_to_redstone_activator_rail"
+      ]
+    },
+    "task_origin": "demo5_1x1",
+    "id": "craft_use_example_1",
+    "scene_id": "cave",
+    "variant": "original"
+  },
+  {
+    "base_case_id": "demo5_1x1_05-craft_use",
+    "task_candidate_id": "v3/craft_use/activator_rail-e000da89ef",
+    "source_task_uids": {
+      "minedojo": [
+        "minedojo/techtree/techtree_from_wood_to_redstone_activator_rail",
+        "minedojo/techtree/techtree_from_stone_to_redstone_activator_rail",
+        "minedojo/techtree/techtree_from_iron_to_redstone_activator_rail",
+        "minedojo/techtree/techtree_from_gold_to_redstone_activator_rail",
+        "minedojo/techtree/techtree_from_diamond_to_redstone_activator_rail"
+      ]
+    },
+    "task_origin": "demo5_1x1",
+    "id": "craft_use_example_2",
+    "scene_id": "jungle",
+    "variant": "new_scene"
+  }
+]

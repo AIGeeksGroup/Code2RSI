@@ -1,0 +1,302 @@
+[
+  {
+    "id": "navigate_example_1",
+    "task_type": "navigate",
+    "goal": {"arrival_radius": 2.0},
+    "prompt": "A grassy field with two rows of trees and a distant red wool block. The player needs to walk to the red block.",
+    "rubric": {
+      "blocks": {
+        "grass_block": 100,
+        "oak_log": 18,
+        "oak_leaves": 12,
+        "red_wool": 1
+      },
+      "target_blocks": [
+        "red_wool"
+      ],
+      "target_min_distance": 20
+    }
+  },
+  {
+    "id": "navigate_example_2",
+    "task_type": "navigate",
+    "goal": {"arrival_radius": 2.0},
+    "prompt": "This is a Minecraft world with a jungle scene. The scene contains blocks such as grass block, dirt, jungle log, jungle leaves, vine, cocoa. The world contains two rows of oak trees and a distant red wool block. The player needs to walk to the red block.",
+    "rubric": {
+      "blocks": {
+        "grass_block": 100,
+        "dirt": 10,
+        "jungle_log": 6,
+        "jungle_leaves": 6,
+        "vine": 1,
+        "cocoa": 1,
+        "oak_log": 18,
+        "oak_leaves": 12,
+        "red_wool": 1
+      },
+      "target_blocks": [
+        "red_wool"
+      ],
+      "target_min_distance": 20
+    },
+    "base_case_id": "navigation_red",
+    "scene_id": "jungle"
+  },
+  {
+    "id": "chop_example_1",
+    "prompt": "This is a Minecraft world with a forest scene. The scene contains blocks such as grass, dirt, log, leaves, tallgrass. The world provides at least 1 log. The player starts with 1 diamond axe. The player needs to chop to obtain 1 log.",
+    "task_type": "chop",
+    "goal": {"item": "oak_log", "block": "oak_log", "count": 1},
+    "source_game_id": "demo5_1x1/04-chop",
+    "rubric": {
+      "blocks": {
+        "grass_block": 100,
+        "oak_log": 6,
+        "oak_leaves": 6
+      },
+      "starting_inventory": {
+        "diamond_axe": 1
+      },
+      "forbidden_initial_items": [
+        "oak_log",
+        "log"
+      ]
+    }
+  },
+  {
+    "id": "chop_example_2",
+    "prompt": "This is a Minecraft world with a jungle scene. The scene contains blocks such as grass block, dirt, jungle log, jungle leaves, vine, cocoa. The world provides at least 1 log. The player starts with 1 diamond axe. The player needs to chop to obtain 1 log. Provide the task logs as standing oak trees with oak leaves.",
+    "task_type": "chop",
+    "goal": {"item": "oak_log", "block": "oak_log", "count": 1},
+    "source_game_id": "demo5_1x1/04-chop",
+    "rubric": {
+      "blocks": {
+        "grass_block": 100,
+        "dirt": 10,
+        "jungle_log": 6,
+        "jungle_leaves": 6,
+        "vine": 1,
+        "cocoa": 1,
+        "oak_log": 6,
+        "oak_leaves": 6
+      },
+      "starting_inventory": {
+        "diamond_axe": 1
+      },
+      "forbidden_initial_items": [
+        "oak_log",
+        "log",
+        "jungle_log"
+      ]
+    },
+    "base_case_id": "demo5_1x1_04-chop",
+    "scene_id": "jungle",
+    "task_candidate_id": "v3/chop/log-31f409f045"
+  },
+  {
+    "id": "obtain_example_1",
+    "prompt": "This is a Minecraft world with a forest scene. The scene contains blocks such as grass, dirt, log, leaves, tallgrass. The world provides at least 1 apple. The player needs to obtain 1 apple.",
+    "task_type": "obtain",
+    "goal": {"item": "apple", "count": 1},
+    "source_game_id": "demo5_1x1/02-obtain",
+    "rubric": {
+      "blocks": {
+        "grass_block": 100,
+        "oak_log": 6,
+        "oak_leaves": 6
+      },
+      "items": {
+        "apple": 1
+      }
+    }
+  },
+  {
+    "id": "obtain_example_2",
+    "prompt": "This is a Minecraft world with a jungle scene. The scene contains blocks such as grass block, dirt, jungle log, jungle leaves, vine, cocoa. The world provides at least 1 apple. The player needs to obtain 1 apple.",
+    "task_type": "obtain",
+    "goal": {"item": "apple", "count": 1},
+    "source_game_id": "demo5_1x1/02-obtain",
+    "rubric": {
+      "blocks": {
+        "grass_block": 100,
+        "dirt": 10,
+        "jungle_log": 6,
+        "jungle_leaves": 6,
+        "vine": 1,
+        "cocoa": 1
+      },
+      "items": {
+        "apple": 1
+      }
+    },
+    "base_case_id": "demo5_1x1_02-obtain",
+    "scene_id": "jungle",
+    "task_candidate_id": "v3/obtain/apple-be565bcbc1"
+  },
+  {
+    "id": "smelt_example_1",
+    "prompt": "This is a Minecraft world with a plains scene. The scene contains blocks such as grass, dirt, tallgrass, yellow flower. The world provides at least 1 potato, 1 furnace, 1 coal. The player needs to smelt 1 baked potato.",
+    "task_type": "smelt",
+    "goal": {"item": "baked_potato", "count": 1},
+    "source_game_id": "demo5_1x1/03-smelt",
+    "rubric": {
+      "blocks": {
+        "grass_block": 100,
+        "furnace": 1
+      },
+      "items": {
+        "potato": 1,
+        "coal": 1
+      },
+      "forbidden_initial_items": [
+        "baked_potato"
+      ]
+    }
+  },
+  {
+    "id": "smelt_example_2",
+    "prompt": "This is a Minecraft world with a jungle scene. The scene contains blocks such as grass block, dirt, jungle log, jungle leaves, vine, cocoa. The world provides at least 1 potato, 1 furnace, 1 coal. The player needs to smelt 1 baked potato.",
+    "task_type": "smelt",
+    "goal": {"item": "baked_potato", "count": 1},
+    "source_game_id": "demo5_1x1/03-smelt",
+    "rubric": {
+      "blocks": {
+        "grass_block": 100,
+        "dirt": 10,
+        "jungle_log": 6,
+        "jungle_leaves": 6,
+        "vine": 1,
+        "cocoa": 1,
+        "furnace": 1
+      },
+      "items": {
+        "potato": 1,
+        "coal": 1
+      },
+      "forbidden_initial_items": [
+        "baked_potato"
+      ]
+    },
+    "base_case_id": "demo5_1x1_03-smelt",
+    "scene_id": "jungle",
+    "task_candidate_id": "v3/smelt/baked_potato-07adb873d0"
+  },
+  {
+    "id": "craft_example_1",
+    "prompt": "This is a Minecraft world with a cave scene. The scene contains blocks such as stone, gravel, coal ore, iron ore. The world provides at least 6 iron ingots, 1 redstone torch, 2 sticks, 1 crafting table. The player needs to craft 1 activator rail.",
+    "task_type": "craft",
+    "goal": {"item": "activator_rail", "count": 1},
+    "source_game_id": "demo5_1x1/01-craft",
+    "rubric": {
+      "blocks": {
+        "stone": 100,
+        "coal_ore": 1,
+        "iron_ore": 1,
+        "crafting_table": 1
+      },
+      "items": {
+        "iron_ingot": 6,
+        "redstone_torch": 1,
+        "stick": 2
+      },
+      "forbidden_initial_items": [
+        "activator_rail"
+      ]
+    }
+  },
+  {
+    "id": "craft_example_2",
+    "prompt": "This is a Minecraft world with a jungle scene. The scene contains blocks such as grass block, dirt, jungle log, jungle leaves, vine, cocoa. The world provides at least 6 iron ingots, 1 redstone torch, 2 sticks, 1 crafting table. The player needs to craft 1 activator rail.",
+    "task_type": "craft",
+    "goal": {"item": "activator_rail", "count": 1},
+    "source_game_id": "demo5_1x1/01-craft",
+    "rubric": {
+      "blocks": {
+        "grass_block": 100,
+        "dirt": 10,
+        "jungle_log": 6,
+        "jungle_leaves": 6,
+        "vine": 1,
+        "cocoa": 1,
+        "crafting_table": 1
+      },
+      "items": {
+        "iron_ingot": 6,
+        "redstone_torch": 1,
+        "stick": 2
+      },
+      "forbidden_initial_items": [
+        "activator_rail"
+      ]
+    },
+    "base_case_id": "demo5_1x1_01-craft",
+    "scene_id": "jungle",
+    "task_candidate_id": "v3/craft/activator_rail-cbd27ee28c"
+  },
+  {
+    "id": "craft_use_example_1",
+    "prompt": "This is a Minecraft world with a cave scene. The scene contains blocks such as stone, gravel, coal ore, iron ore. The world provides at least 6 iron ingots, 1 redstone torch, 2 sticks, 1 crafting table. The player starts with 1 wooden axe, 1 wooden hoe, 1 wooden pickaxe, 1 wooden shovel, 1 wooden sword. The player needs to craft and use 1 activator rail.",
+    "task_type": "craft_use",
+    "goal": {"item": "activator_rail", "count": 1, "use": "place"},
+    "source_game_id": "demo5_1x1/05-craft_use",
+    "rubric": {
+      "blocks": {
+        "stone": 100,
+        "coal_ore": 1,
+        "iron_ore": 1,
+        "crafting_table": 1
+      },
+      "items": {
+        "iron_ingot": 6,
+        "redstone_torch": 1,
+        "stick": 2
+      },
+      "starting_inventory": {
+        "wooden_axe": 1,
+        "wooden_hoe": 1,
+        "wooden_pickaxe": 1,
+        "wooden_shovel": 1,
+        "wooden_sword": 1
+      },
+      "forbidden_initial_items": [
+        "activator_rail"
+      ]
+    }
+  },
+  {
+    "id": "craft_use_example_2",
+    "prompt": "This is a Minecraft world with a jungle scene. The scene contains blocks such as grass block, dirt, jungle log, jungle leaves, vine, cocoa. The world provides at least 6 iron ingots, 1 redstone torch, 2 sticks, 1 crafting table. The player starts with 1 wooden axe, 1 wooden hoe, 1 wooden pickaxe, 1 wooden shovel, 1 wooden sword. The player needs to craft and use 1 activator rail.",
+    "task_type": "craft_use",
+    "goal": {"item": "activator_rail", "count": 1, "use": "place"},
+    "source_game_id": "demo5_1x1/05-craft_use",
+    "rubric": {
+      "blocks": {
+        "grass_block": 100,
+        "dirt": 10,
+        "jungle_log": 6,
+        "jungle_leaves": 6,
+        "vine": 1,
+        "cocoa": 1,
+        "crafting_table": 1
+      },
+      "items": {
+        "iron_ingot": 6,
+        "redstone_torch": 1,
+        "stick": 2
+      },
+      "starting_inventory": {
+        "wooden_axe": 1,
+        "wooden_hoe": 1,
+        "wooden_pickaxe": 1,
+        "wooden_shovel": 1,
+        "wooden_sword": 1
+      },
+      "forbidden_initial_items": [
+        "activator_rail"
+      ]
+    },
+    "base_case_id": "demo5_1x1_05-craft_use",
+    "scene_id": "jungle",
+    "task_candidate_id": "v3/craft_use/activator_rail-e000da89ef"
+  }
+]

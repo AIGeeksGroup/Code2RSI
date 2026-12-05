@@ -1,0 +1,397 @@
+{
+  "pick_and_place": {
+    "task": {
+      "objective": "Pick up the cube with the Panda gripper and place it on the target, then release it.",
+      "kind": "manipulation",
+      "object_count": 1,
+      "obstacle_count": 0,
+      "robot_count": 1,
+      "objects": [
+        {
+          "name": "cube",
+          "shape": "box",
+          "start": [
+            0.48,
+            -0.24,
+            0.035
+          ],
+          "goal": [
+            0.58,
+            0.26,
+            0.008
+          ],
+          "half_extents": [
+            0.035,
+            0.035,
+            0.035
+          ],
+          "mass": 0.1,
+          "color": [
+            0.92,
+            0.18,
+            0.12,
+            1
+          ],
+          "lateral_friction": 0.9
+        }
+      ],
+      "camera": {
+        "target": [
+          0.5,
+          0,
+          0.24
+        ],
+        "distance": 1.45,
+        "yaw": 42,
+        "pitch": -32
+      },
+      "success": {
+        "max_xy_error": 0.09,
+        "max_z": 0.1
+      },
+      "goal_radius": 0.105,
+      "task_name": "pick_and_place",
+      "schema_version": 1,
+      "units": "metres; world XYZ; Z up; positions are body centres",
+      "source": "tasks/pick_and_place.py",
+      "ground": "plane.urdf at origin",
+      "robot": {
+        "type": "Franka Panda",
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "fixed_base": true,
+        "home_joints": [
+          0,
+          -0.45,
+          0,
+          -2.3,
+          0,
+          1.9,
+          0.78
+        ],
+        "finger_opening": 0.04
+      },
+      "table": {
+        "urdf": "table/table.urdf",
+        "start": [
+          0.5,
+          0,
+          -0.65
+        ]
+      },
+      "max_steps": 6000,
+      "notes": "Goal Z is the visual marker height, not the desired cube centre height. Fixed-constraint grasp assistance is allowed, as in the reference tasks."
+    },
+    "prompt": "Write a Python function solve(ctx) and return only code. The scene already exists, and the runtime records video and evaluates the result.\nCoordinates are world XYZ in metres, with Z pointing up. Infer targets from the instruction and scene observations. Do not read task files, reference code or evaluator data, and do not teleport objects.\nctx.observe() returns a list of dictionaries, without target labels or matches. Each entity has keys 'body_id' (int), 'position' (world XYZ list), and 'shapes' (list of dictionaries). Each shape has keys 'type' ('box', 'cylinder', or 'other') and 'color' (RGBA list). Use entity['position'], entity['shapes'], shape['type'], and shape['color']; dictionary entries are not object attributes. An entity may have multiple shapes or no shapes.\nctx.bodies maps object names to body IDs. ctx.sim.client is the PyBullet physicsClientId; pass it to world-specific PyBullet calls. ctx.sim.time_step is the physics timestep in seconds. ctx.step(n) advances physics and records video. Keep all loops bounded.\nctx.robot is the arm controller. Its move_to(xyz, ctx.recorder) method moves the gripper, actuate_gripper(opening, ctx.recorder) controls its opening, attach(body_id) returns a grasp constraint ID, and detach(constraint_id) releases it.\nThe cube cube starts with its centre at (0.48, -0.24, 0.035). The robot starts at (0, 0, 0).\n\nPick up the cube, place it at the target marker in the scene, and release it.\n"
+  },
+  "manipulation_rearrangement": {
+    "task": {
+      "objective": "Move each coloured cube to its matching target and release all three cubes.",
+      "kind": "manipulation",
+      "object_count": 3,
+      "obstacle_count": 0,
+      "robot_count": 1,
+      "objects": [
+        {
+          "name": "red",
+          "shape": "box",
+          "start": [
+            0.43,
+            -0.25,
+            0.03
+          ],
+          "goal": [
+            0.7,
+            0.25,
+            0.008
+          ],
+          "half_extents": [
+            0.03,
+            0.03,
+            0.03
+          ],
+          "mass": 0.08,
+          "color": [
+            0.92,
+            0.15,
+            0.12,
+            1
+          ],
+          "lateral_friction": 0.9
+        },
+        {
+          "name": "green",
+          "shape": "box",
+          "start": [
+            0.56,
+            0,
+            0.03
+          ],
+          "goal": [
+            0.7,
+            0,
+            0.008
+          ],
+          "half_extents": [
+            0.03,
+            0.03,
+            0.03
+          ],
+          "mass": 0.08,
+          "color": [
+            0.12,
+            0.78,
+            0.25,
+            1
+          ],
+          "lateral_friction": 0.9
+        },
+        {
+          "name": "blue",
+          "shape": "box",
+          "start": [
+            0.43,
+            0.25,
+            0.03
+          ],
+          "goal": [
+            0.7,
+            -0.25,
+            0.008
+          ],
+          "half_extents": [
+            0.03,
+            0.03,
+            0.03
+          ],
+          "mass": 0.08,
+          "color": [
+            0.12,
+            0.35,
+            0.95,
+            1
+          ],
+          "lateral_friction": 0.9
+        }
+      ],
+      "camera": {
+        "target": [
+          0.51,
+          0,
+          0.22
+        ],
+        "distance": 1.55,
+        "yaw": 43,
+        "pitch": -34
+      },
+      "success": {
+        "max_xy_error": 0.085,
+        "max_z": 0.1
+      },
+      "goal_radius": 0.075,
+      "task_name": "manipulation_rearrangement",
+      "schema_version": 1,
+      "units": "metres; world XYZ; Z up; positions are body centres",
+      "source": "tasks/manipulation_rearrangement.py",
+      "ground": "plane.urdf at origin",
+      "robot": {
+        "type": "Franka Panda",
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "fixed_base": true,
+        "home_joints": [
+          0,
+          -0.45,
+          0,
+          -2.3,
+          0,
+          1.9,
+          0.78
+        ],
+        "finger_opening": 0.04
+      },
+      "table": {
+        "urdf": "table/table.urdf",
+        "start": [
+          0.5,
+          0,
+          -0.65
+        ]
+      },
+      "max_steps": 6000,
+      "notes": "Goal Z is the visual marker height, not the desired cube centre height. Fixed-constraint grasp assistance is allowed, as in the reference tasks."
+    },
+    "prompt": "Write a Python function solve(ctx) and return only code. The scene already exists, and the runtime records video and evaluates the result.\nCoordinates are world XYZ in metres, with Z pointing up. Infer targets from the instruction and scene observations. Do not read task files, reference code or evaluator data, and do not teleport objects.\nctx.observe() returns a list of dictionaries, without target labels or matches. Each entity has keys 'body_id' (int), 'position' (world XYZ list), and 'shapes' (list of dictionaries). Each shape has keys 'type' ('box', 'cylinder', or 'other') and 'color' (RGBA list). Use entity['position'], entity['shapes'], shape['type'], and shape['color']; dictionary entries are not object attributes. An entity may have multiple shapes or no shapes.\nctx.bodies maps object names to body IDs. ctx.sim.client is the PyBullet physicsClientId; pass it to world-specific PyBullet calls. ctx.sim.time_step is the physics timestep in seconds. ctx.step(n) advances physics and records video. Keep all loops bounded.\nctx.robot is the arm controller. Its move_to(xyz, ctx.recorder) method moves the gripper, actuate_gripper(opening, ctx.recorder) controls its opening, attach(body_id) returns a grasp constraint ID, and detach(constraint_id) releases it.\nThe red cube starts with its centre at (0.43, -0.25, 0.03). The green cube starts with its centre at (0.56, 0, 0.03). The blue cube starts with its centre at (0.43, 0.25, 0.03). The robot starts at (0, 0, 0).\n\nMove each colored cube to the target marker of the same color, and release all three cubes.\n"
+  },
+  "push": {
+    "task": {
+      "task_name": "push",
+      "kind": "new_manipulation",
+      "schema_version": 1,
+      "starts": {
+        "block": [
+          0.52,
+          -0.14,
+          0.035
+        ],
+        "paddle": [
+          0.52,
+          -0.24,
+          0.038
+        ]
+      },
+      "max_steps": 6000,
+      "source": "tasks/new/push.py",
+      "camera": {
+        "target": [
+          0.5,
+          0,
+          0.18
+        ],
+        "distance": 1.48,
+        "yaw": 48,
+        "pitch": -40
+      },
+      "notes": "Scene geometry and measurements match the new baselines. Grasp constraints must be released."
+    },
+    "prompt": "Write a Python function solve(ctx) and return only code. The scene already exists, and the runtime records video and evaluates the result.\nCoordinates are world XYZ in metres, with Z pointing up. Infer targets from the instruction and scene observations. Do not read task files, reference code or evaluator data, and do not teleport objects.\nctx.observe() returns a list of dictionaries, without target labels or matches. Each entity has keys 'body_id' (int), 'position' (world XYZ list), and 'shapes' (list of dictionaries). Each shape has keys 'type' ('box', 'cylinder', or 'other') and 'color' (RGBA list). Use entity['position'], entity['shapes'], shape['type'], and shape['color']; dictionary entries are not object attributes. An entity may have multiple shapes or no shapes.\nctx.bodies maps object names to body IDs. ctx.sim.client is the PyBullet physicsClientId; pass it to world-specific PyBullet calls. ctx.sim.time_step is the physics timestep in seconds. ctx.step(n) advances physics and records video. Keep all loops bounded.\nctx.robot is the Panda controller. move_to(xyz, ctx.recorder, steps=90) moves the gripper; actuate_gripper(opening, ctx.recorder, steps=45) sets each finger opening in metres (0 to 0.04). attach(body_id) returns a fixed grasp constraint; detach(constraint_id) releases it. attach_link(body_id, link_index) is the equivalent for an articulated link. Grasp assistance is allowed only after the gripper has reached the object or handle. ctx.robot.body is the robot body ID and ctx.robot.ee_link is its gripper target link index.\nYou may query PyBullet visual shapes, AABBs, poses, link states and joint information with physicsClientId=ctx.sim.client. Shape dimensions from getVisualShapeData use full box dimensions and local frames, not world coordinates. Use these observations to infer geometry and destinations. Do not create task objects, reset poses or joints, change scene geometry/dynamics, or motor-drive the drawer; manipulate the existing scene through robot motion. Release all grasp constraints before returning.\nThe block starts at (0.52, -0.14, 0.035). The paddle starts at (0.52, -0.24, 0.038).\nThe robot base starts at (0, 0, 0).\n\nPick up the dark paddle already on the table, use contact with it to push the red block onto the green marker without lifting or grasping the block, then put the paddle back at its starting position and release it.\n"
+  },
+  "pull": {
+    "task": {
+      "task_name": "pull",
+      "kind": "new_manipulation",
+      "schema_version": 1,
+      "starts": {
+        "block": [
+          0.66,
+          0.08,
+          0.035
+        ]
+      },
+      "max_steps": 6000,
+      "source": "tasks/new/pull.py",
+      "camera": {
+        "target": [
+          0.5,
+          0,
+          0.18
+        ],
+        "distance": 1.48,
+        "yaw": 48,
+        "pitch": -40
+      },
+      "notes": "Scene geometry and measurements match the new baselines. Grasp constraints must be released."
+    },
+    "prompt": "Write a Python function solve(ctx) and return only code. The scene already exists, and the runtime records video and evaluates the result.\nCoordinates are world XYZ in metres, with Z pointing up. Infer targets from the instruction and scene observations. Do not read task files, reference code or evaluator data, and do not teleport objects.\nctx.observe() returns a list of dictionaries, without target labels or matches. Each entity has keys 'body_id' (int), 'position' (world XYZ list), and 'shapes' (list of dictionaries). Each shape has keys 'type' ('box', 'cylinder', or 'other') and 'color' (RGBA list). Use entity['position'], entity['shapes'], shape['type'], and shape['color']; dictionary entries are not object attributes. An entity may have multiple shapes or no shapes.\nctx.bodies maps object names to body IDs. ctx.sim.client is the PyBullet physicsClientId; pass it to world-specific PyBullet calls. ctx.sim.time_step is the physics timestep in seconds. ctx.step(n) advances physics and records video. Keep all loops bounded.\nctx.robot is the Panda controller. move_to(xyz, ctx.recorder, steps=90) moves the gripper; actuate_gripper(opening, ctx.recorder, steps=45) sets each finger opening in metres (0 to 0.04). attach(body_id) returns a fixed grasp constraint; detach(constraint_id) releases it. attach_link(body_id, link_index) is the equivalent for an articulated link. Grasp assistance is allowed only after the gripper has reached the object or handle. ctx.robot.body is the robot body ID and ctx.robot.ee_link is its gripper target link index.\nYou may query PyBullet visual shapes, AABBs, poses, link states and joint information with physicsClientId=ctx.sim.client. Shape dimensions from getVisualShapeData use full box dimensions and local frames, not world coordinates. Use these observations to infer geometry and destinations. Do not create task objects, reset poses or joints, change scene geometry/dynamics, or motor-drive the drawer; manipulate the existing scene through robot motion. Release all grasp constraints before returning.\nThe block starts at (0.66, 0.08, 0.035).\nThe robot base starts at (0, 0, 0).\n\nGrasp the orange block and pull it along the table towards the robot onto the green marker. Keep the block on the table and release it afterwards.\n"
+  },
+  "packing": {
+    "task": {
+      "task_name": "packing",
+      "kind": "new_manipulation",
+      "schema_version": 1,
+      "starts": {
+        "red": [
+          0.38,
+          -0.24,
+          0.025
+        ],
+        "green": [
+          0.38,
+          0,
+          0.025
+        ],
+        "blue": [
+          0.38,
+          0.24,
+          0.025
+        ]
+      },
+      "max_steps": 6000,
+      "source": "tasks/new/packing.py",
+      "camera": {
+        "target": [
+          0.5,
+          0,
+          0.18
+        ],
+        "distance": 1.48,
+        "yaw": 48,
+        "pitch": -40
+      },
+      "notes": "Scene geometry and measurements match the new baselines. Grasp constraints must be released."
+    },
+    "prompt": "Write a Python function solve(ctx) and return only code. The scene already exists, and the runtime records video and evaluates the result.\nCoordinates are world XYZ in metres, with Z pointing up. Infer targets from the instruction and scene observations. Do not read task files, reference code or evaluator data, and do not teleport objects.\nctx.observe() returns a list of dictionaries, without target labels or matches. Each entity has keys 'body_id' (int), 'position' (world XYZ list), and 'shapes' (list of dictionaries). Each shape has keys 'type' ('box', 'cylinder', or 'other') and 'color' (RGBA list). Use entity['position'], entity['shapes'], shape['type'], and shape['color']; dictionary entries are not object attributes. An entity may have multiple shapes or no shapes.\nctx.bodies maps object names to body IDs. ctx.sim.client is the PyBullet physicsClientId; pass it to world-specific PyBullet calls. ctx.sim.time_step is the physics timestep in seconds. ctx.step(n) advances physics and records video. Keep all loops bounded.\nctx.robot is the Panda controller. move_to(xyz, ctx.recorder, steps=90) moves the gripper; actuate_gripper(opening, ctx.recorder, steps=45) sets each finger opening in metres (0 to 0.04). attach(body_id) returns a fixed grasp constraint; detach(constraint_id) releases it. attach_link(body_id, link_index) is the equivalent for an articulated link. Grasp assistance is allowed only after the gripper has reached the object or handle. ctx.robot.body is the robot body ID and ctx.robot.ee_link is its gripper target link index.\nYou may query PyBullet visual shapes, AABBs, poses, link states and joint information with physicsClientId=ctx.sim.client. Shape dimensions from getVisualShapeData use full box dimensions and local frames, not world coordinates. Use these observations to infer geometry and destinations. Do not create task objects, reset poses or joints, change scene geometry/dynamics, or motor-drive the drawer; manipulate the existing scene through robot motion. Release all grasp constraints before returning.\nThe red starts at (0.38, -0.24, 0.025). The green starts at (0.38, 0, 0.025). The blue starts at (0.38, 0.24, 0.025).\nThe robot base starts at (0, 0, 0).\n\nPick up the three colored blocks and pack all of them completely inside the open brown box. Release them and withdraw the gripper.\n"
+  },
+  "assembly": {
+    "task": {
+      "task_name": "assembly",
+      "kind": "new_manipulation",
+      "schema_version": 1,
+      "starts": {
+        "pillar_1": [
+          0.42,
+          -0.23,
+          0.06
+        ],
+        "pillar_2": [
+          0.42,
+          0.23,
+          0.06
+        ],
+        "beam": [
+          0.4,
+          0,
+          0.025
+        ]
+      },
+      "max_steps": 6000,
+      "source": "tasks/new/assembly.py",
+      "camera": {
+        "target": [
+          0.5,
+          0,
+          0.18
+        ],
+        "distance": 1.48,
+        "yaw": 48,
+        "pitch": -40
+      },
+      "notes": "Scene geometry and measurements match the new baselines. Grasp constraints must be released."
+    },
+    "prompt": "Write a Python function solve(ctx) and return only code. The scene already exists, and the runtime records video and evaluates the result.\nCoordinates are world XYZ in metres, with Z pointing up. Infer targets from the instruction and scene observations. Do not read task files, reference code or evaluator data, and do not teleport objects.\nctx.observe() returns a list of dictionaries, without target labels or matches. Each entity has keys 'body_id' (int), 'position' (world XYZ list), and 'shapes' (list of dictionaries). Each shape has keys 'type' ('box', 'cylinder', or 'other') and 'color' (RGBA list). Use entity['position'], entity['shapes'], shape['type'], and shape['color']; dictionary entries are not object attributes. An entity may have multiple shapes or no shapes.\nctx.bodies maps object names to body IDs. ctx.sim.client is the PyBullet physicsClientId; pass it to world-specific PyBullet calls. ctx.sim.time_step is the physics timestep in seconds. ctx.step(n) advances physics and records video. Keep all loops bounded.\nctx.robot is the Panda controller. move_to(xyz, ctx.recorder, steps=90) moves the gripper; actuate_gripper(opening, ctx.recorder, steps=45) sets each finger opening in metres (0 to 0.04). attach(body_id) returns a fixed grasp constraint; detach(constraint_id) releases it. attach_link(body_id, link_index) is the equivalent for an articulated link. Grasp assistance is allowed only after the gripper has reached the object or handle. ctx.robot.body is the robot body ID and ctx.robot.ee_link is its gripper target link index.\nYou may query PyBullet visual shapes, AABBs, poses, link states and joint information with physicsClientId=ctx.sim.client. Shape dimensions from getVisualShapeData use full box dimensions and local frames, not world coordinates. Use these observations to infer geometry and destinations. Do not create task objects, reset poses or joints, change scene geometry/dynamics, or motor-drive the drawer; manipulate the existing scene through robot motion. Release all grasp constraints before returning.\nThe pillar_1 starts at (0.42, -0.23, 0.06). The pillar_2 starts at (0.42, 0.23, 0.06). The beam starts at (0.4, 0, 0.025).\nThe robot base starts at (0, 0, 0).\n\nBuild a bridge: place the two blue pillars upright on the two green markers, then place the orange beam horizontally across their tops so it rests on both pillars. Release all parts and withdraw the gripper.\n"
+  },
+  "open_drawer": {
+    "task": {
+      "task_name": "open_drawer",
+      "kind": "new_manipulation",
+      "schema_version": 1,
+      "starts": {
+        "drawer": [
+          0.54,
+          0.16,
+          0.045
+        ]
+      },
+      "max_steps": 6000,
+      "source": "tasks/new/open_drawer.py",
+      "camera": {
+        "target": [
+          0.5,
+          0,
+          0.18
+        ],
+        "distance": 1.48,
+        "yaw": 48,
+        "pitch": -40
+      },
+      "notes": "Scene geometry and measurements match the new baselines. Grasp constraints must be released."
+    },
+    "prompt": "Write a Python function solve(ctx) and return only code. The scene already exists, and the runtime records video and evaluates the result.\nCoordinates are world XYZ in metres, with Z pointing up. Infer targets from the instruction and scene observations. Do not read task files, reference code or evaluator data, and do not teleport objects.\nctx.observe() returns a list of dictionaries, without target labels or matches. Each entity has keys 'body_id' (int), 'position' (world XYZ list), and 'shapes' (list of dictionaries). Each shape has keys 'type' ('box', 'cylinder', or 'other') and 'color' (RGBA list). Use entity['position'], entity['shapes'], shape['type'], and shape['color']; dictionary entries are not object attributes. An entity may have multiple shapes or no shapes.\nctx.bodies maps object names to body IDs. ctx.sim.client is the PyBullet physicsClientId; pass it to world-specific PyBullet calls. ctx.sim.time_step is the physics timestep in seconds. ctx.step(n) advances physics and records video. Keep all loops bounded.\nctx.robot is the Panda controller. move_to(xyz, ctx.recorder, steps=90) moves the gripper; actuate_gripper(opening, ctx.recorder, steps=45) sets each finger opening in metres (0 to 0.04). attach(body_id) returns a fixed grasp constraint; detach(constraint_id) releases it. attach_link(body_id, link_index) is the equivalent for an articulated link. Grasp assistance is allowed only after the gripper has reached the object or handle. ctx.robot.body is the robot body ID and ctx.robot.ee_link is its gripper target link index.\nYou may query PyBullet visual shapes, AABBs, poses, link states and joint information with physicsClientId=ctx.sim.client. Shape dimensions from getVisualShapeData use full box dimensions and local frames, not world coordinates. Use these observations to infer geometry and destinations. Do not create task objects, reset poses or joints, change scene geometry/dynamics, or motor-drive the drawer; manipulate the existing scene through robot motion. Release all grasp constraints before returning.\nThe drawer starts at (0.54, 0.16, 0.045).\nThe robot base starts at (0, 0, 0).\n\nGrasp the dark handle of the wooden drawer, pull the drawer open along its sliding axis, then release the handle and withdraw the gripper. Leave the drawer open with part of the tray still inside the cabinet.\n"
+  }
+}

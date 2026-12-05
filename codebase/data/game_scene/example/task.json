@@ -1,0 +1,57 @@
+{
+  "id": "example",
+  "domain": "game_scene",
+  "source_dataset": "NitroGen (nvidia/NitroGen) + public YouTube gameplay video",
+  "origin": "game_capture",
+  "task": "Reconstruct the visible local 2D game scene and short interaction as executable code. A pogo-stick character bounces between large pink low-poly rocks in a bright side-view scene with clouds while the camera follows it. Preserve visible layout, camera behavior, relative object motion and event order. Use explicit scene state and update rules; provide reset, step(action), and render interfaces. Do not reproduce subtitles, HUD or controller overlays. Hidden assets, full game logic and exact source-game controls are outside scope.",
+  "observations": [
+    "game_scene/example/reference.mp4"
+  ],
+  "keyframes": [
+    "game_scene/example/frame_0.png",
+    "game_scene/example/frame_1.png",
+    "game_scene/example/frame_2.png"
+  ],
+  "dimension": "2d",
+  "game": "pogostuck__rage_with_your_friends",
+  "duration_seconds": 20.0,
+  "fps": 60,
+  "num_frames": 1200,
+  "resolution": [
+    1078,
+    610
+  ],
+  "source_url": "https://www.youtube.com/watch?v=82a-ytS_YEY",
+  "source_video_id": "82a-ytS_YEY",
+  "source_interval_seconds": [
+    580,
+    600
+  ],
+  "source_crop_xywh_on_720p": [
+    190,
+    100,
+    1078,
+    610
+  ],
+  "nitrogen_chunk": {
+    "uuid": "82a-ytS_YEY_chunk_0029_actions",
+    "shard": "SHARD_0008",
+    "chunk_id": "0029"
+  },
+  "action_labels": {
+    "files": {
+      "raw": "game_scene/example/actions_raw.parquet"
+    },
+    "rows": 1200,
+    "alignment": "one row per video frame (60 fps)",
+    "columns": "17 boolean buttons + j_left/j_right [x,y] in [-1,1], (-1,-1)=top-left",
+    "provenance": "inferred by NitroGen annotation model, not recorded controller input"
+  },
+  "ground_truth_world": null,
+  "limitations": [
+    "Stream recording: overlays outside the NitroGen game-area box are cropped; in-box HUD/timers remain",
+    "Action labels are model-inferred; actions_processed is absent where NitroGen quality filtering dropped it",
+    "Several cases share a source video (same game and run)"
+  ],
+  "sha256": "6d4d8d7d87d3d8b62444b85a98dd8146ad5dfed6785c2cc2fe39eb42b25e5dbb"
+}

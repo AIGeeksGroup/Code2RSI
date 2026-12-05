@@ -1,0 +1,32 @@
+{
+  "case": "single_push_rope",
+  "source_archive": "https://huggingface.co/datasets/Jianghanxiao/PhysTwin/resolve/main/data.zip",
+  "purpose": "Raw RGB-D and calibration for a fresh Agentic Real2Sim PhysTwin run",
+  "note": "Only color/, depth/, calibrate.pkl and metadata.json were extracted. No processed tracks, masks, pcd, fitted parameters, or simulated videos were taken from the archive.",
+  "clean_demo": {
+    "camera": 0,
+    "retained_frames": [
+      "0.png",
+      "11.png",
+      "23.png",
+      "34.png",
+      "46.png",
+      "57.png"
+    ],
+    "sampling": "Six uniformly selected RGB frames including first and last; original filenames and pixels retained.",
+    "omitted": [
+      "depth/",
+      "color/1/",
+      "color/2/",
+      "other color/0 frames",
+      "color/1.mp4",
+      "color/2.mp4"
+    ],
+    "timeline": "Original metadata fps and frame_num retained; sparse filenames retain original time indices.",
+    "reference_video": {
+      "file": "reference.mp4",
+      "source_file": "color/0.mp4",
+      "processing": "Copied unchanged from the original camera-0 video."
+    }
+  }
+}

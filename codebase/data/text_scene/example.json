@@ -1,0 +1,12 @@
+[
+  {
+    "caption": "A piece of iron is gently placed on the surface of the water in a tank filled with water.",
+    "physical_laws": "Due to buoyancy and density of objects, the iron block will sink",
+    "sub_category": "Buoyancy",
+    "main_category": "Force",
+    "id": "example",
+    "source_index": 5,
+    "source_video_index": 6,
+    "normalized_sub_category": "Buoyancy"
+  }
+]

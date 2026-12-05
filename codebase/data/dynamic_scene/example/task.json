@@ -1,0 +1,10 @@
+{
+  "id": "example",
+  "domain": "dynamic_scene",
+  "source_dataset": "4DCodeBench",
+  "observations": [
+    "dynamic_scene/example/reference.mp4"
+  ],
+  "task": "Reconstruct the reference dynamic scene as an executable world.",
+  "evaluation": "dynamic_scene/example/world"
+}
